@@ -32,13 +32,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 .face p{margin-top:20px;font-size:20px;max-width:38ch}
 .face .btns{margin-top:28px;max-width:none}
 
-/* 100 stripes are the full MRP: 50 always paid, 30 in the range, 20 always saved. */
-.scale{display:grid;grid-template-columns:50fr 30fr 20fr;align-items:end}
+/* 100 stripes are the full MRP: 20 always paid, 30 in the range, 50 always saved. */
+.scale{display:grid;grid-template-columns:20fr 30fr 50fr;align-items:end}
 .scale i{height:64px;--c:var(--brown);background:linear-gradient(90deg,var(--c) 42%,transparent 0) 0 0/var(--w) 100%}
-.scale .a{--w:2%}
+.scale .a{--w:5%}
 .scale .b{--w:calc(100%/30);height:104px;clip-path:inset(0 1px 0 0)}
-.scale .c{--w:5%;--c:#dfc48f;position:relative}
-.scale .c::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--brown) 42%,transparent 0) 0 0/5% 100%;clip-path:inset(0 0 0 100%);animation:drop 1.1s .5s cubic-bezier(.6,0,.2,1) backwards}
+.scale .c{--w:2%;--c:#dfc48f;position:relative}
+.scale .c::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--brown) 42%,transparent 0) 0 0/2% 100%;clip-path:inset(0 0 0 100%);animation:drop 1.1s .5s cubic-bezier(.6,0,.2,1) backwards}
 @keyframes drop{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 100% 0 0)}}
 .scale p{padding:8px 0 14px}
 .pay{grid-column:2;display:flex;flex-wrap:wrap;justify-content:space-between;line-height:1.2}
