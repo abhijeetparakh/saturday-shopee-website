@@ -11,7 +11,8 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     box.append(s);
     return { s, x: 0, y: 0 };
   });
-  let mx = 0, my = 0, turn = 20, last = 0, on = false;
+  let mx = 0, my = 0, turn = 20, last = 0, seen = 0, on = false;
+  const words = 'a, button, p, h1, h2, address, li, blockquote, figure, table, img';
 
   function step() {
     if (!still) turn -= 0.4;
@@ -24,9 +25,13 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   function frame(now) {
     if (now - last > 200) last = now - 25;   // after a pause, carry on without a jump
     while (now - last >= 25) { step(); last += 25; }
+    // Letters that pass over words or buttons turn faint, so the page stays easy to read.
+    const look = now - seen > 80;
+    if (look) seen = now;
     letters.forEach((l, i) => {
-      const a = (turn + i) / 10;
-      l.s.style.transform = `translate(${l.x + 125 * Math.cos(a)}px, ${l.y + 26 * Math.sin(a)}px) translate(-50%, -50%)`;
+      const a = (turn + i) / 10, x = l.x + 125 * Math.cos(a), y = l.y + 26 * Math.sin(a);
+      if (look) l.s.style.opacity = document.elementFromPoint(x, y)?.closest(words) ? .12 : 1;
+      l.s.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
     });
     if (on) requestAnimationFrame(frame);
   }
