@@ -38,7 +38,16 @@
 <header class="tag" id="top">
   <nav class="menu"><a href="#story">Our story</a><a href="#range">What we sell</a><a href="#stock">New stock</a><a href="#visit">Visit us</a><a href="https://script.google.com/macros/s/AKfycbyxGiJtevCqRn6txmo2hEgCnPIVLbB7fQ8gRT8DyLZprkj4o76_ueMuggDhoS9MJIXA/exec">Register</a></nav>
   <div class="face">
-    <img class="logo" src="logo.png" width="800" height="537" alt="Saturday Shopee">
+    <div class="logo play" id="logo">
+      <img src="logo.png" width="800" height="537" alt="Saturday Shopee">
+      <!-- The same logo cut into its own parts. It plays once, then the untouched logo above takes over. -->
+      <svg viewBox="0 0 800 537" aria-hidden="true">
+        <mask id="m1" maskUnits="userSpaceOnUse" x="-60" y="-60" width="400" height="660"><path pathLength="1" d="M270 -4C150 14 45 70 45 135C45 205 195 225 195 305C195 372 90 422 -20 441"/></mask>
+        <mask id="m2" maskUnits="userSpaceOnUse" x="-60" y="-60" width="400" height="660"><path pathLength="1" d="M273 95C153 113 48 169 48 234C48 304 200 324 200 404C200 471 93 521 -17 540"/></mask>
+        <image href="s-grey.png" width="256" height="537" mask="url(#m1)"/><image href="s-black.png" width="256" height="537" mask="url(#m2)"/>
+        <g class="up" style="--i:0"><svg x="242" y="254" width="67.5" height="102" viewBox="242 254 67.5 102"><image href="logo.png" width="800" height="537"/></svg></g><g class="up" style="--i:1"><svg x="309.5" y="254" width="65" height="102" viewBox="309.5 254 65 102"><image href="logo.png" width="800" height="537"/></svg></g><g class="up" style="--i:2"><svg x="376" y="254" width="69" height="102" viewBox="376 254 69 102"><image href="logo.png" width="800" height="537"/></svg></g><g class="up" style="--i:3"><svg x="447" y="254" width="61.5" height="102" viewBox="447 254 61.5 102"><image href="logo.png" width="800" height="537"/></svg></g><g class="up" style="--i:4"><svg x="508.5" y="254" width="71.5" height="102" viewBox="508.5 254 71.5 102"><image href="logo.png" width="800" height="537"/></svg></g><g class="up" style="--i:5"><svg x="581" y="254" width="66" height="102" viewBox="581 254 66 102"><image href="logo.png" width="800" height="537"/></svg></g><g class="up" style="--i:6"><svg x="647" y="254" width="71" height="102" viewBox="647 254 71 102"><image href="logo.png" width="800" height="537"/></svg></g><g class="dn" style="--i:0"><svg x="243" y="356" width="75" height="114" viewBox="243 356 75 114"><image href="logo.png" width="800" height="537"/></svg></g><g class="dn" style="--i:1"><svg x="342" y="356" width="78" height="114" viewBox="342 356 78 114"><image href="logo.png" width="800" height="537"/></svg></g><g class="dn" style="--i:2"><svg x="446" y="356" width="68" height="114" viewBox="446 356 68 114"><image href="logo.png" width="800" height="537"/></svg></g><g class="dn" style="--i:3"><svg x="537" y="356" width="76" height="114" viewBox="537 356 76 114"><image href="logo.png" width="800" height="537"/></svg></g><g class="dn" style="--i:4"><svg x="631" y="356" width="76" height="114" viewBox="631 356 76 114"><image href="logo.png" width="800" height="537"/></svg></g><g class="tm" style="--i:0"><svg x="728" y="205" width="72" height="49" viewBox="728 205 72 49"><image href="logo.png" width="800" height="537"/></svg></g>
+      </svg>
+    </div>
     <div>
       <h1>Branded clothes at 50% to 80% of their MRP</h1>
       <p>Surplus and old stock from major brands, for men, women and children, at our showroom in Shastri Nagar, Jodhpur.</p>
@@ -164,6 +173,20 @@
   };
   document.getElementById('hi').addEventListener('click', () => show(true));
   document.getElementById('en').addEventListener('click', () => show(false));
+}
+{
+  // Play the logo again when someone points at it or taps it.
+  const logo = document.getElementById('logo');
+  let until = performance.now() + 3000;
+  const replay = () => {
+    if (performance.now() < until) return;
+    until = performance.now() + 3000;
+    logo.classList.remove('play');
+    void logo.offsetWidth;
+    logo.classList.add('play');
+  };
+  logo.addEventListener('pointerenter', replay);
+  logo.addEventListener('click', replay);
 }
 {
   // Start each animation when its part of the page comes into view.
